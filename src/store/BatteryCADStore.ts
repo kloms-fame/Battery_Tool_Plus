@@ -53,4 +53,20 @@ export class BatteryCADStore {
            changeSet.updated.size > 0 || 
            changeSet.deleted.size > 0;
   }
+
+  public getSnapshot(): Map<string, AnyElement> {
+    return this.elements;
+  }
+
+  public subscribe(listener: (change: ChangeSet) => void): () => void {
+    this.subscribers.add(listener);
+    return () => this.subscribers.delete(listener);
+  }
+
+  public addElement(el: AnyElement) {
+    if (!this.isTransactionActive) throw new Error("Must be in transaction");
+    
+    this.elements.set(el.id, el);
+    this.currentChangeSet!.added.set(el.id, el);
+  }
 }

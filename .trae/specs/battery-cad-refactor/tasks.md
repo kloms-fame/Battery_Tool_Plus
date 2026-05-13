@@ -104,7 +104,7 @@
   - `human-judgement` TR-7.3: 交互调度器架构清晰，预留扩展空间
 - **Notes**: 按严格执行任务.md 实现骨架即可，不需要完整实现所有交互逻辑
 
-## [/] Task 8: 整合验证与文档完善
+## [x] Task 8: 整合验证与文档完善
 - **Priority**: P1
 - **Depends On**: Task 2, 3, 4, 5, 6, 7
 - **Description**:

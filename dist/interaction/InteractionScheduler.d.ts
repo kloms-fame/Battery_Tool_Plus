@@ -14,10 +14,15 @@ export declare class PointerCaptureManager {
 export declare class InteractionScheduler {
     private captureManager;
     private activeTool;
+    setActiveTool(tool: ITool): void;
     onPointerMove(e: CadPointerEvent): void;
+    onPointerDown(e: CadPointerEvent): void;
+    onPointerUp(e: CadPointerEvent): void;
     private dispatchToOwner;
 }
 export interface ITool {
     onPointerMove(e: CadPointerEvent): void;
+    onPointerDown?(e: CadPointerEvent): void;
+    onPointerUp?(e: CadPointerEvent): void;
 }
 //# sourceMappingURL=InteractionScheduler.d.ts.map

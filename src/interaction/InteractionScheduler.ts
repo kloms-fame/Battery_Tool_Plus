@@ -24,6 +24,10 @@ export class InteractionScheduler {
   private captureManager = new PointerCaptureManager();
   private activeTool: ITool | null = null;
 
+  public setActiveTool(tool: ITool) {
+    this.activeTool = tool;
+  }
+
   public onPointerMove(e: CadPointerEvent) {
     if (e.isSpaceDown) {
       return;
@@ -40,10 +44,36 @@ export class InteractionScheduler {
     }
   }
 
+  public onPointerDown(e: CadPointerEvent) {
+    const owner = this.captureManager.getCaptureOwner();
+    if (owner) {
+       this.dispatchToOwner(owner, e);
+       return;
+    }
+
+    if (this.activeTool) {
+      this.activeTool.onPointerDown?.(e);
+    }
+  }
+
+  public onPointerUp(e: CadPointerEvent) {
+    const owner = this.captureManager.getCaptureOwner();
+    if (owner) {
+       this.dispatchToOwner(owner, e);
+       return;
+    }
+
+    if (this.activeTool) {
+      this.activeTool.onPointerUp?.(e);
+    }
+  }
+
   private dispatchToOwner(_owner: string, _e: CadPointerEvent) {
   }
 }
 
 export interface ITool {
   onPointerMove(e: CadPointerEvent): void;
+  onPointerDown?(e: CadPointerEvent): void;
+  onPointerUp?(e: CadPointerEvent): void;
 }

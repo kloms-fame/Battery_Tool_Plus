@@ -1,0 +1,1 @@
+{"version":3,"file":"InputPipeline.d.ts","sourceRoot":"","sources":["../../src/interaction/InputPipeline.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,OAAO,CAAC;AAC1B,OAAO,EAAE,oBAAoB,EAAmB,MAAM,wBAAwB,CAAC;AAE/E,qBAAa,aAAa;IAEtB,OAAO,CAAC,KAAK;IACb,OAAO,CAAC,SAAS;gBADT,KAAK,EAAE,KAAK,CAAC,KAAK,EAClB,SAAS,EAAE,oBAAoB;IAKzC,OAAO,CAAC,UAAU;IAclB,OAAO,CAAC,cAAc;CAiBvB"}

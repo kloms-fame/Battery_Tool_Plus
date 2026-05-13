@@ -14,5 +14,8 @@ export declare class BatteryCADStore {
     patchElement(id: string, partial: Partial<AnyElement>): void;
     private notifySubscribers;
     private hasChanges;
+    getSnapshot(): Map<string, AnyElement>;
+    subscribe(listener: (change: ChangeSet) => void): () => void;
+    addElement(el: AnyElement): void;
 }
 //# sourceMappingURL=BatteryCADStore.d.ts.map

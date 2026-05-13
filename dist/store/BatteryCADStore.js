@@ -40,5 +40,18 @@ export class BatteryCADStore {
             changeSet.updated.size > 0 ||
             changeSet.deleted.size > 0;
     }
+    getSnapshot() {
+        return this.elements;
+    }
+    subscribe(listener) {
+        this.subscribers.add(listener);
+        return () => this.subscribers.delete(listener);
+    }
+    addElement(el) {
+        if (!this.isTransactionActive)
+            throw new Error("Must be in transaction");
+        this.elements.set(el.id, el);
+        this.currentChangeSet.added.set(el.id, el);
+    }
 }
 //# sourceMappingURL=BatteryCADStore.js.map
