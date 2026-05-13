@@ -1,0 +1,1 @@
+{"version":3,"file":"Command.d.ts","sourceRoot":"","sources":["../../src/history/Command.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,eAAe,EAAE,MAAM,0BAA0B,CAAC;AAE3D,MAAM,WAAW,QAAQ;IACvB,OAAO,CAAC,KAAK,EAAE,eAAe,GAAG,IAAI,CAAC;IACtC,IAAI,CAAC,KAAK,EAAE,eAAe,GAAG,IAAI,CAAC;IACnC,KAAK,CAAC,CAAC,KAAK,EAAE,QAAQ,GAAG,OAAO,CAAC;CAClC"}
